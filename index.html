@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<title>Ndeye Maguette Loum</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio de Ndeye Maguette Loum, développeuse full-stack junior à Dakar.">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept : site portfolio clair et aéré. Barre de navigation en haut, grand accueil avec photo ronde à droite, chiffres clés, puis sections en largeur centrée. */
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #FFFFFF;
+  --fg: #000000;
+  --muted: #1F1F1F;
+  --line: #D9DEE5;
+  --accent: #0B63A8;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #E4EEF8;
+  --ok: #1E9E62;
+  --shadow: 0 10px 30px rgba(15, 27, 45, .08);
+  color-scheme: light;
+  --font: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* Navigation */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; flex-wrap: wrap; padding-block: 14px; }
+.logo { font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--fg); letter-spacing: -.01em; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.bar nav a { color: var(--muted); text-decoration: none; font-size: .95rem; font-weight: 500; padding: 4px 0; }
+.bar nav a:hover { color: var(--fg); }
+
+/* Accueil */
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: center; padding-block: 80px 72px; }
+.status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--muted); background: var(--bg); }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.hero h1 { margin: 22px 0 0; font-size: clamp(2.5rem, 6vw, 4.2rem); line-height: 1.04; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+.hero h1 span { color: var(--fg); }
+.hero .sub { margin: 18px 0 0; font-size: 1.2rem; font-weight: 600; }
+.hero .lead { margin: 12px 0 0; color: var(--muted); max-width: 52ch; font-size: 1.08rem; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 10px; font: 700 .98rem var(--font); text-decoration: none; border: 2px solid var(--fg); transition: transform .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn.dark { background: var(--fg); color: var(--bg); }
+.btn.line { background: transparent; color: var(--fg); border-color: var(--line); }
+.links { display: flex; gap: 22px; margin-top: 26px; font-weight: 600; font-size: .95rem; }
+.links a { color: var(--muted); text-decoration: none; border-bottom: 2px solid var(--line); padding-bottom: 2px; }
+.links a:hover { color: var(--accent); border-color: var(--accent); }
+.photo-wrap { position: relative; justify-self: center; width: min(100%, 380px); }
+.photo { aspect-ratio: 1; border-radius: 50%; background: linear-gradient(145deg, var(--accent-soft), var(--bg-alt)); border: 1px solid var(--line); box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; }
+.photo span { font-size: 5rem; font-weight: 800; color: var(--fg); letter-spacing: -.04em; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tag { position: absolute; right: -6px; bottom: 28px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; box-shadow: var(--shadow); font-size: .85rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px 64px; border-top: 1px solid var(--line); }
+.stats b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.stats span { color: var(--muted); font-size: .92rem; }
+
+/* Sections */
+section.block { padding-block: 84px; }
+section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
+.eyebrow { margin: 0 0 8px; color: var(--fg); font-weight: 700; font-size: .9rem; }
+h2.t { margin: 0 0 14px; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.intro { margin: 0 0 44px; color: var(--muted); max-width: 56ch; }
+
+/* Projets */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: box-shadow .2s ease, transform .2s ease; }
+.project:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.project.big { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.preview { background: linear-gradient(135deg, var(--accent-soft), var(--bg-alt)); min-height: 220px; display: grid; place-items: center; padding: 24px; text-align: center; }
+.preview b { font-size: 1.6rem; font-weight: 800; color: var(--fg); letter-spacing: -.02em; }
+.preview small { display: block; margin-top: 4px; color: var(--muted); font-weight: 600; }
+.preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pbody { padding: 28px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pbody .when { color: var(--muted); font-size: .88rem; font-weight: 600; }
+.pbody h3 { margin: 0; font-size: 1.35rem; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; }
+.pbody p { margin: 0; color: var(--muted); }
+.pbody ul:not(.tags) { margin: 0; padding-left: 1.15em; color: var(--fg); display: grid; gap: 4px; font-size: .97rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 0; padding: 0; }
+.tags li { font-size: .8rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--fg); }
+.pbody a.more { margin-top: auto; font-weight: 700; color: var(--fg); text-decoration: underline; }
+.pbody a.more:hover { text-decoration: underline; }
+
+/* Compétences */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.skill { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; }
+section.alt .skill { background: var(--bg); }
+.skill h3 { margin: 0 0 14px; font-size: 1.05rem; font-weight: 800; }
+.skill .tags li { background: var(--bg); border: 1px solid var(--line); color: var(--fg); font-weight: 500; }
+section.alt .skill .tags li { background: var(--bg-alt); }
+
+/* Parcours */
+.path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+.path h3 { margin: 0 0 22px; font-size: 1.25rem; font-weight: 800; }
+.step { padding: 0 0 26px 24px; border-left: 2px solid var(--line); position: relative; }
+.step::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+.step .when { color: var(--muted); font-size: .88rem; font-weight: 600; }
+.step strong { display: block; font-size: 1.08rem; font-weight: 700; }
+.step span.org { color: var(--muted); }
+.interests { margin: 12px 0 0; color: var(--muted); max-width: 66ch; }
+
+/* Galerie */
+.gallery { position: relative; background: var(--bg-alt); border-bottom: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
+.project.big .gallery { border-bottom: 0; border-right: 1px solid var(--line); }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex: 1; }
+.track::-webkit-scrollbar { display: none; }
+.slide { margin: 0; flex: 0 0 100%; scroll-snap-align: start; display: flex; flex-direction: column; min-width: 0; }
+.slide video { width: 100%; flex: 1; min-height: 220px; object-fit: contain; display: block; background: #000; }
+.slide img { width: 100%; flex: 1; min-height: 220px; object-fit: cover; object-position: top left; display: block; background: var(--bg-alt); }
+.slide figcaption { padding: 10px 16px; font-size: .85rem; font-weight: 600; color: var(--muted); border-top: 1px solid var(--line); background: var(--bg); }
+.gnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-top: 1px solid var(--line); background: var(--bg); }
+.gnav button { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 1.1rem; font-weight: 700; cursor: pointer; }
+.gnav button:hover { border-color: var(--fg); }
+.gallery.single .gnav { display: none; }
+.gallery.single .slide video { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+.gnav .count { font-size: .85rem; font-weight: 700; color: var(--muted); }
+
+/* Attestations */
+.certs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cert { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: var(--bg-alt); min-width: 0; }
+.cert .when { color: var(--muted); font-size: .88rem; font-weight: 600; }
+.cert h3 { margin: 4px 0 6px; font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
+.cert p { margin: 0; color: var(--muted); }
+
+/* À propos */
+.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+.about h3 { margin: 0 0 20px; font-size: 1.25rem; font-weight: 800; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.list strong { display: block; font-weight: 700; }
+.list span { color: var(--muted); }
+
+/* Contact */
+.cta-box { background: var(--accent); color: var(--accent-ink); border-radius: 22px; padding: 56px 48px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
+.cta-box h2 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
+.cta-box p { margin: 0; opacity: .92; max-width: 40ch; }
+.contact-list { display: grid; gap: 14px; min-width: 0; }
+.contact-list .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.contact-list small { display: block; opacity: .8; font-weight: 600; font-size: .82rem; }
+.contact-list .v { font-weight: 700; overflow-wrap: anywhere; }
+.contact-list a { color: inherit; }
+.copy { min-height: 38px; padding: 0 16px; border-radius: 8px; border: 2px solid currentColor; background: transparent; color: inherit; font: 700 .88rem var(--font); cursor: pointer; }
+.copy:hover { background: rgba(255,255,255,.16); }
+
+/* ===== Animations ===== */
+.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); z-index: 30; }
+.bar nav a { position: relative; }
+.bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.bar nav a:hover::after, .bar nav a.on::after { transform: scaleX(1); }
+.bar nav a.on { color: var(--fg); }
+
+main { overflow-x: clip; }
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; right: -80px; top: 40px; width: 560px; height: 560px; background: radial-gradient(closest-side, rgba(11,99,168,.16), rgba(11,99,168,0)); filter: blur(10px); z-index: -1; animation: drift 12s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-40px, 30px) scale(1.12); } }
+@keyframes up { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+.hero > div:first-child > * { animation: up .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero > div:first-child > :nth-child(1) { animation-delay: .05s; }
+.hero > div:first-child > :nth-child(2) { animation-delay: .15s; }
+.hero > div:first-child > :nth-child(3) { animation-delay: .27s; }
+.hero > div:first-child > :nth-child(4) { animation-delay: .37s; }
+.hero > div:first-child > :nth-child(5) { animation-delay: .47s; }
+.hero > div:first-child > :nth-child(6) { animation-delay: .57s; }
+.hero > div:first-child > :nth-child(7) { animation-delay: .67s; }
+.status i { animation: pulse 2s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(30,158,98,.55); } 100% { box-shadow: 0 0 0 10px rgba(30,158,98,0); } }
+.typed { margin: 10px 0 0; font-size: 1.1rem; font-weight: 600; color: var(--muted); min-height: 1.7em; }
+.typed #word { color: var(--accent); }
+.caret { display: inline-block; width: 2px; height: 1.05em; background: var(--accent); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.photo-wrap { animation: pop .9s cubic-bezier(.2,.7,.2,1) .25s both; }
+.photo-wrap::before { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 2px dashed rgba(11,99,168,.45); animation: spin 28s linear infinite; }
+.photo-wrap::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); top: 8%; right: 6%; box-shadow: 0 0 0 8px rgba(11,99,168,.15); animation: bob 4s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-14px); } }
+.photo { animation: float 6s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+
+.btn { position: relative; overflow: hidden; }
+.btn.dark:hover { box-shadow: 0 10px 24px rgba(0,0,0,.25); }
+.btn.line:hover { border-color: var(--fg); }
+.links a { transition: color .2s, border-color .2s; }
+
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: 18px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 48px; width: max-content; animation: scroll 32s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font-size: 1.15rem; font-weight: 700; white-space: nowrap; color: var(--muted); }
+.marquee-track span::before { content: "\25CF"; color: var(--accent); margin-right: 48px; font-size: .6rem; vertical-align: middle; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+.stats b { font-variant-numeric: tabular-nums; }
+
+/* Apparition au défilement */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .rv.in { opacity: 1; transform: none; }
+.projects .rv:nth-child(even), .skills .rv:nth-child(even), .certs .rv:nth-child(even) { transition-delay: .1s; }
+.skills .rv:nth-child(3n) { transition-delay: .18s; }
+h2.t { position: relative; padding-bottom: 14px; }
+h2.t::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 4px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .8s cubic-bezier(.2,.7,.2,1) .2s; }
+.rv.in h2.t::after, h2.t.in::after { transform: scaleX(1); }
+.project:hover .slide img { transform: scale(1.03); }
+.slide img { transition: transform .6s ease; }
+.slide { overflow: hidden; }
+.skill, .cert { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.skill:hover, .cert:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--accent); }
+.tags li { transition: background .2s, color .2s, transform .2s; }
+.tags li:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-2px); }
+.step::before { transition: transform .3s ease; }
+.step:hover::before { transform: scale(1.5); }
+.step { transition: border-color .3s; }
+.step:hover { border-color: var(--accent); }
+.list li { transition: transform .25s ease; }
+.list li:hover { transform: translateX(6px); }
+.cta-box { position: relative; overflow: hidden; }
+.cta-box::after { content: ""; position: absolute; width: 380px; height: 380px; right: -120px; top: -160px; border-radius: 50%; background: rgba(255,255,255,.1); animation: drift 10s ease-in-out infinite alternate; pointer-events: none; }
+.cta-box > * { position: relative; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > div:first-child > *, .photo-wrap, .photo, .hero::before, .photo-wrap::before, .photo-wrap::after, .status i, .caret, .cta-box::after { animation: none !important; }
+  .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; gap: 12px 32px; }
+  .js .rv { opacity: 1; transform: none; transition: none; }
+  h2.t::after { transform: scaleX(1); transition: none; }
+}
+@media (max-width: 860px) {
+  .hero::before { width: 340px; height: 340px; right: -100px; top: 0; }
+  .photo-wrap::before { inset: -8px; }
+  .photo-wrap { margin-left: 8px; }
+}
+
+footer { padding-block: 36px 44px; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 44px 40px; }
+  .photo-wrap { order: -1; width: min(70%, 260px); justify-self: start; }
+  .photo span { font-size: 3.4rem; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-block: 28px 44px; }
+  section.block { padding-block: 56px; }
+  .projects, .skills, .path, .about, .cta-box, .certs { grid-template-columns: minmax(0, 1fr); }
+  .project.big { grid-template-columns: minmax(0, 1fr); }
+  .slide img, .slide video { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
+  .project.big .gallery { border-right: 0; border-bottom: 1px solid var(--line); }
+  .path, .about { gap: 36px; }
+  .cta-box { padding: 36px 24px; }
+  .bar nav { gap: 2px 18px; }
+}
+</style>
+
+</head>
+<body style="margin:0">
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#accueil">Ndeye Maguette Loum</a>
+    <nav aria-label="Sections">
+      <a href="#accueil">Accueil</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#attestations">Attestations</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap" id="accueil">
+    <div class="hero">
+      <div>
+        <span class="status"><i></i>Disponible pour un stage</span>
+        <h1>Bonjour, je suis <span>Ndeye Maguette Loum</span></h1>
+        <p class="sub">Développeuse full-stack junior à Dakar</p>
+        <p class="typed" aria-live="off">Je conçois des <span id="word">applications web</span><i class="caret"></i></p>
+        <p class="lead">Diplômée en Génie Logiciel, je conçois des applications web utiles et concrètes, de la base de données à l'interface. Je cherche un stage pour mettre mes compétences en pratique et apprendre au sein d'une équipe.</p>
+        <div class="cta">
+          <a class="btn dark" href="#projets">Voir mes projets</a>
+          <a class="btn line" href="#contact">Me contacter</a>
+        </div>
+        <div class="links">
+          <a href="https://github.com/NMLOUM" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ndeye-maguette-loum-462421305" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="photo-wrap">
+        <div class="photo" role="img" aria-label="Photo de Ndeye Maguette Loum"><span>NML</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div><b data-count="2">2</b><span>applications complètes réalisées</span></div>
+      <div><b data-count="5">5</b><span>projets</span></div>
+      <div><b>2026</b><span>diplômée en Génie Logiciel</span></div>
+      <div><b>Full-stack</b><span>React, Node.js, Laravel</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>React</span><span>Node.js</span><span>Laravel</span><span>PostgreSQL</span><span>MySQL</span><span>Flutter</span><span>Prisma</span><span>Tailwind CSS</span><span>JWT</span><span>Docker</span><span>Git / GitHub</span><span>Python</span><span>React</span><span>Node.js</span><span>Laravel</span><span>PostgreSQL</span><span>MySQL</span><span>Flutter</span><span>Prisma</span><span>Tailwind CSS</span><span>JWT</span><span>Docker</span><span>Git / GitHub</span><span>Python</span></div></div>
+
+  <section class="block alt" id="projets">
+    <div class="wrap">
+      <p class="eyebrow rv">Réalisations</p>
+      <h2 class="t rv">Mes projets</h2>
+      <p class="intro rv">Des applications conçues de bout en bout, de la base de données à l'interface.</p>
+      <div class="projects">
+        <article class="project rv big">
+          <div class="gallery" data-label="Captures de CONFORYS"><div class="track" tabindex="0" aria-label="Captures de CONFORYS"><figure class="slide"><video controls preload="metadata" playsinline poster="images/conforys-1.jpg" aria-label="Démo vidéo : tableau de bord, incident, analyse des causes, audit et action corrective"><source src="videos/conforys-demo.mp4" type="video/mp4"></video><figcaption>Démo vidéo : tableau de bord, incident, analyse des causes, audit et action corrective</figcaption></figure><figure class="slide"><img src="images/conforys-1.jpg" alt="Tableau de bord : indicateurs, évolution des incidents et alertes" loading="lazy"><figcaption>Tableau de bord : indicateurs, évolution des incidents et alertes</figcaption></figure><figure class="slide"><img src="images/conforys-2.jpg" alt="Analyse des causes : diagramme d'Ishikawa et 5 pourquoi" loading="lazy"><figcaption>Analyse des causes : diagramme d'Ishikawa et 5 pourquoi</figcaption></figure><figure class="slide"><img src="images/conforys-3.jpg" alt="Audit : questionnaire de conformité et taux de conformité" loading="lazy"><figcaption>Audit : questionnaire de conformité et taux de conformité</figcaption></figure><figure class="slide"><img src="images/conforys-4.jpg" alt="DUERP : matrice des risques et registre" loading="lazy"><figcaption>DUERP : matrice des risques et registre</figcaption></figure><figure class="slide"><img src="images/conforys-5.jpg" alt="Action corrective : suivi, workflow et journal d'audit" loading="lazy"><figcaption>Action corrective : suivi, workflow et journal d'audit</figcaption></figure><figure class="slide"><img src="images/conforys-6.jpg" alt="Gestion des incidents : liste, statuts et gravité" loading="lazy"><figcaption>Gestion des incidents : liste, statuts et gravité</figcaption></figure></div><div class="gnav"><button type="button" class="prev" aria-label="Image précédente">←</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="Image suivante">→</button></div></div>
+          <div class="pbody">
+            <span class="when">01/2026 - 09/2026 · Fondatrice et développeuse full-stack</span>
+            <h3>CONFORYS</h3>
+            <p>Plateforme SaaS de gestion QHSE (Qualité, Hygiène, Sécurité, Environnement) pour les PME industrielles du Sénégal.</p>
+            <ul>
+              <li>Architecture Modular Monolith, rôles et authentification JWT.</li>
+              <li>Déclaration d'incidents, audits à partir de modèles, scoring pondéré.</li>
+              <li>Tableaux de bord adaptés à chaque rôle.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies"><li>React</li><li>Zustand</li><li>Node.js</li><li>Prisma</li><li>PostgreSQL</li><li>Tailwind CSS</li></ul>
+          </div>
+        </article>
+        <article class="project rv">
+          <div class="gallery" data-label="Captures de l'application de maintenance"><div class="track" tabindex="0" aria-label="Captures de l'application de maintenance"><figure class="slide"><video controls preload="metadata" playsinline poster="images/maintenance-1.jpg" aria-label="Démo vidéo : l'employé crée un ticket, le responsable l'assigne, le technicien le résout"><source src="videos/maintenance-demo.mp4" type="video/mp4"></video><figcaption>Démo vidéo : l'employé crée un ticket, le responsable l'assigne, le technicien le résout</figcaption></figure><figure class="slide"><img src="images/maintenance-1.jpg" alt="Tableau de bord du responsable : tickets et performance de l'équipe" loading="lazy"><figcaption>Tableau de bord du responsable : tickets et performance de l'équipe</figcaption></figure><figure class="slide"><img src="images/maintenance-2.jpg" alt="Liste des tickets de maintenance" loading="lazy"><figcaption>Liste des tickets de maintenance</figcaption></figure><figure class="slide"><img src="images/maintenance-3.jpg" alt="Détail d'un ticket résolu" loading="lazy"><figcaption>Détail d'un ticket résolu</figcaption></figure><figure class="slide"><img src="images/maintenance-4.jpg" alt="Tableau de bord de l'employé" loading="lazy"><figcaption>Tableau de bord de l'employé</figcaption></figure><figure class="slide"><img src="images/maintenance-5.jpg" alt="Création d'un nouveau ticket" loading="lazy"><figcaption>Création d'un nouveau ticket</figcaption></figure><figure class="slide"><img src="images/maintenance-6.jpg" alt="Tableau de bord du technicien" loading="lazy"><figcaption>Tableau de bord du technicien</figcaption></figure></div><div class="gnav"><button type="button" class="prev" aria-label="Image précédente">←</button><span class="count">1 / 7</span><button type="button" class="next" aria-label="Image suivante">→</button></div></div>
+          <div class="pbody">
+            <span class="when">06/2025 - 09/2025 · Groupe Supdeco Dakar</span>
+            <h3>Application de gestion de maintenance</h3>
+            <p>Suivi des interventions avec tickets, rôles Admin, Technicien et Demandeur, tableau de bord en temps réel et pièces jointes.</p>
+            <ul class="tags" aria-label="Technologies"><li>Laravel</li><li>MySQL</li><li>React / Vue.js</li></ul>
+            <a class="more" href="https://github.com/NMLOUM/Gestion-de-maintenance-interne" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+          </div>
+        </article>
+        <article class="project rv">
+          <div class="gallery single" data-label="Démo de RestauApp"><div class="track" aria-label="Démo de RestauApp"><figure class="slide"><video controls preload="metadata" playsinline poster="images/restauapp-poster.jpg" aria-label="Démo vidéo de RestauApp"><source src="videos/restauapp-demo.mp4" type="video/mp4"></video><figcaption>Démo vidéo : accueil, catégories, panier et commande</figcaption></figure></div><div class="gnav"><button type="button" class="prev" aria-label="Précédent" hidden>←</button><span class="count">Démo vidéo</span><button type="button" class="next" aria-label="Suivant" hidden>→</button></div></div>
+          <div class="pbody">
+            <span class="when">2025</span>
+            <h3>RestauApp</h3>
+            <p>Application mobile de livraison développée avec Flutter et Firebase.</p>
+            <ul class="tags" aria-label="Technologies"><li>Flutter</li><li>Firebase</li></ul>
+          </div>
+        </article>
+        <article class="project rv">
+          <div class="pbody">
+            <span class="when">2026</span>
+            <h3>Application de chat multi-clients</h3>
+            <p>Messagerie entre plusieurs clients, développée en Java.</p>
+            <ul class="tags" aria-label="Technologies"><li>Java</li></ul>
+          </div>
+        </article>
+        <article class="project rv">
+          <div class="pbody">
+            <span class="when">2026</span>
+            <h3>Analyse de la qualité du vin</h3>
+            <p>Projet de Machine Learning en Python sur la qualité du vin.</p>
+            <ul class="tags" aria-label="Technologies"><li>Python</li><li>scikit-learn</li></ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="competences">
+    <div class="wrap">
+      <p class="eyebrow rv">Compétences</p>
+      <h2 class="t rv">Ce que je maîtrise</h2>
+      <p class="intro rv">Les technologies que j'utilise dans mes projets.</p>
+      <div class="skills">
+        <div class="skill rv"><h3>Frontend</h3><ul class="tags"><li>React</li><li>Vite</li><li>Zustand</li><li>Tailwind CSS</li><li>HTML5 / CSS3</li><li>JavaScript</li><li>Bootstrap</li></ul></div>
+        <div class="skill rv"><h3>Backend</h3><ul class="tags"><li>Node.js / Express</li><li>NestJS</li><li>Laravel</li><li>PHP</li></ul></div>
+        <div class="skill rv"><h3>API</h3><ul class="tags"><li>REST</li><li>JWT</li><li>Axios</li><li>JSON</li></ul></div>
+        <div class="skill rv"><h3>Bases de données</h3><ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Prisma ORM</li><li>Firebase / Firestore</li></ul></div>
+        <div class="skill rv"><h3>Modélisation</h3><ul class="tags"><li>UML (MCD, MLD)</li><li>Normalisation</li><li>Index</li><li>Vues</li><li>Transactions</li></ul></div>
+        <div class="skill rv"><h3>DevOps et outils</h3><ul class="tags"><li>Git / GitHub</li><li>CI/CD</li><li>Déploiement SSH</li><li>Docker (notions)</li></ul></div>
+        <div class="skill rv"><h3>Data et IA (bases)</h3><ul class="tags"><li>Python</li><li>scikit-learn</li><li>TensorFlow</li><li>Pandas</li><li>NumPy</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="parcours">
+    <div class="wrap">
+      <p class="eyebrow rv">Parcours</p>
+      <h2 class="t rv">Expériences et formation</h2>
+      <p class="intro rv">&nbsp;</p>
+      <div class="path rv">
+        <div>
+          <h3>Expériences</h3>
+          <div class="step rv"><span class="when">01/2026 - 09/2026</span><strong>Fondatrice et développeuse full-stack</strong><span class="org">CONFORYS</span></div>
+          <div class="step rv"><span class="when">06/2025 - 09/2025</span><strong>Développeuse web</strong><span class="org">Groupe Supdeco Dakar</span></div>
+        </div>
+        <div>
+          <h3>Formation</h3>
+          <div class="step rv"><span class="when">10/2023 - 10/2026</span><strong>Licence 3 : Génie Logiciel</strong><span class="org">ESITEC / Groupe Supdeco Dakar</span></div>
+          <div class="step rv"><span class="when">11/2023</span><strong>Bootcamp AI Programming (Claude Code)</strong><span class="org">Attestation de participation</span></div>
+        </div>
+      </div>
+      <p class="interests">Centres d'intérêt : veille technologique sur l'IA, les chatbots, l'automatisation et le SaaS, et digitalisation des PME au Sénégal.</p>
+    </div>
+  </section>
+
+  <section class="block" id="attestations">
+    <div class="wrap">
+      <p class="eyebrow rv">Attestations</p>
+      <h2 class="t rv">Certifications et attestations</h2>
+      <p class="intro rv">Les formations et programmes que j'ai suivis en dehors du cursus.</p>
+      <div class="certs">
+        <article class="cert rv">
+          <span class="when">11/2023</span>
+          <h3>Bootcamp AI Programming (Claude Code)</h3>
+          <p>Attestation de participation.</p>
+        </article>
+        <article class="cert rv">
+          <h3>Parcours entrepreneurial</h3>
+          <p>Attestation obtenue dans le cadre de la Semaine mondiale de l'entrepreneuriat, à Rufisque.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="apropos">
+    <div class="wrap">
+      <p class="eyebrow rv">À propos</p>
+      <h2 class="t rv">Qui je suis</h2>
+      <p class="intro rv">Ce qui me caractérise et ce que je veux construire.</p>
+      <div class="about rv">
+        <div>
+          <h3>Ce qui me caractérise</h3>
+          <ul class="list">
+            <li><strong>Ambitieuse</strong><span>Je me fixe des objectifs élevés et je travaille pour les atteindre, comme avec CONFORYS, que j'ai lancé seule.</span></li>
+            <li><strong>Curieuse</strong><span>J'aime comprendre comment les choses fonctionnent et apprendre en continu.</span></li>
+            <li><strong>Autonome</strong><span>J'ai mené seule des projets complets, de la conception au déploiement.</span></li>
+            <li><strong>Rigoureuse</strong><span>Je soigne la structure du code, la base de données et les détails.</span></li>
+            <li><strong>Orientée résultats</strong><span>Je pars du besoin réel de l'utilisateur pour construire des solutions utiles.</span></li>
+            <li><strong>À l'aise à l'oral</strong><span>J'aime expliquer simplement ce que je fais.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mes ambitions</h3>
+          <ul class="list">
+            <li><strong>Progresser en équipe</strong><span>Réaliser un stage pour apprendre auprès de développeurs expérimentés.</span></li>
+            <li><strong>Construire des produits utiles</strong><span>Concevoir des applications SaaS qui répondent à de vrais besoins.</span></li>
+            <li><strong>Digitaliser les PME sénégalaises</strong><span>Mettre la technologie au service des entreprises locales.</span></li>
+            <li><strong>Grandir vers l'IA</strong><span>Approfondir l'intelligence artificielle, les chatbots et l'automatisation.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-box rv">
+        <div>
+          <h2>Travaillons ensemble</h2>
+          <p>Je cherche un stage en développement web. N'hésitez pas à m'écrire.</p>
+        </div>
+        <div class="contact-list">
+          <div><small>E-mail</small><div class="row"><span class="v" id="mail">techgirl067@gmail.com</span><button class="copy" id="copy" type="button">Copier</button></div></div>
+          <div><small>LinkedIn</small><a class="v" href="https://www.linkedin.com/in/ndeye-maguette-loum-462421305" target="_blank" rel="noopener">Ndeye Maguette Loum</a></div>
+          <div><small>GitHub</small><a class="v" href="https://github.com/NMLOUM" target="_blank" rel="noopener">github.com/NMLOUM</a></div>
+          <div><small>Adresse</small><span class="v">Rufisque Ouest / Cité Sir, Dakar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Ndeye Maguette Loum</span>
+  <span>Développeuse full-stack junior · Dakar</span>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy'), mail = document.getElementById('mail');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var done = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = 'Copier'; }, 2200); };
+    var fallback = function () {
+      try { var r = document.createRange(); r.selectNodeContents(mail); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+      done('Sélectionnée');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail.textContent.trim()).then(function () { done('Copié'); }, fallback);
+    } else { fallback(); }
+  });
+})();
+
+(function () {
+  document.querySelectorAll('.gallery').forEach(function (g) {
+    var tr = g.querySelector('.track'), c = g.querySelector('.count'), n = tr.children.length;
+    var idx = function () { return Math.round(tr.scrollLeft / tr.clientWidth); };
+    var go = function (i) { i = Math.max(0, Math.min(n - 1, i)); tr.scrollTo({ left: i * tr.clientWidth, behavior: 'smooth' }); };
+    if (g.classList.contains('single')) return;
+    tr.addEventListener('scroll', function () { c.textContent = (idx() + 1) + ' / ' + n; if (idx() !== 0) tr.querySelectorAll('video').forEach(function (v) { v.pause(); }); });
+    g.querySelector('.prev').addEventListener('click', function () { go(idx() - 1); });
+    g.querySelector('.next').addEventListener('click', function () { go(idx() + 1); });
+    tr.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
+  });
+})();
+
+(function () {
+  var root = document.documentElement, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var max = root.scrollHeight - root.clientHeight;
+    if (bar && max > 0) bar.style.transform = 'scaleX(' + Math.min(1, root.scrollTop / max || window.scrollY / max) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Apparition au défilement
+  var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+    setTimeout(function () { rv.forEach(function (el) { el.classList.add('in'); }); }, 6000);
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+
+  // Compteurs
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var end = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce || !('IntersectionObserver' in window)) return;
+    el.textContent = '0';
+    var co = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; co.disconnect();
+      var t0 = null;
+      (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(performance.now());
+    }, { threshold: 0.6 });
+    co.observe(el);
+  });
+
+  // Mots qui défilent
+  var word = document.getElementById('word');
+  if (word && !reduce) {
+    var words = ['applications web', 'tableaux de bord', 'API REST', 'solutions SaaS', 'outils utiles'], w = 0, c = words[0].length, del = true;
+    (function tick() {
+      var cur = words[w], d = 90;
+      if (del) { c--; if (c <= 0) { del = false; w = (w + 1) % words.length; cur = words[w]; c = 0; d = 250; } }
+      else { c++; if (c >= cur.length) { del = true; d = 1800; } }
+      word.textContent = words[w].slice(0, Math.max(0, c));
+      setTimeout(tick, del ? 45 : d);
+    })();
+  }
+
+  // Lien actif dans le menu
+  var links = {}; document.querySelectorAll('.bar nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && links[e.target.id]) { Object.keys(links).forEach(function (k) { links[k].classList.remove('on'); }); links[e.target.id].classList.add('on'); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) so.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
