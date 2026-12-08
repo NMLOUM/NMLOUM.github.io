@@ -63,6 +63,41 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 36px 64px; border-top: 1px solid var(--line); }
+/* À propos animé */
+.about2 { display: grid; gap: 56px; }
+.about2 h3 { margin: 0 0 22px; font-size: 1.4rem; font-weight: 800; }
+.traits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.trait { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 24px; min-width: 0; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.trait:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: var(--accent); }
+.trait h4 { margin: 16px 0 6px; font-size: 1.1rem; font-weight: 800; }
+.trait p { margin: 0; color: var(--muted); font-size: .95rem; }
+.ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); transition: background .25s ease, color .25s ease, transform .35s cubic-bezier(.3,1.6,.5,1); }
+.ico.sm { width: 44px; height: 44px; border-radius: 12px; flex: none; }
+.ico svg { width: 26px; height: 26px; }
+.ico.sm svg { width: 22px; height: 22px; }
+.trait:hover .ico, .rcard:hover .ico { background: var(--accent); color: #fff; transform: rotate(-8deg) scale(1.1); }
+.js .trait.in .ico { animation: pop .6s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--d, 0s) + .25s); }
+.js .trait.in .ico svg { animation: float 3.6s ease-in-out infinite; animation-delay: calc(var(--d, 0s) + 1s); }
+@keyframes pop { from { transform: scale(.3) rotate(-30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes float { 50% { transform: translateY(-3px); } }
+.road { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 18px; counter-reset: r; }
+.road::before { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 3px; background: var(--line); border-radius: 3px; }
+.road::after { content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; width: 3px; background: var(--accent); border-radius: 3px; transform-origin: top; transform: scaleY(0); transition: transform 1.6s cubic-bezier(.4,.1,.2,1) .2s; }
+.road.go::after { transform: scaleY(1); }
+.road-item { position: relative; display: flex; gap: 18px; align-items: flex-start; min-width: 0; }
+.node { flex: none; width: 41px; height: 41px; border-radius: 50%; background: var(--bg); border: 3px solid var(--line); display: grid; place-items: center; font-weight: 800; color: var(--accent); z-index: 1; transition: background .4s ease, color .4s ease, border-color .4s ease, transform .4s cubic-bezier(.3,1.6,.5,1); }
+.road.go .node { background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1); transition-delay: var(--d, 0s); }
+.rcard { flex: 1; min-width: 0; display: flex; gap: 14px; align-items: flex-start; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.rcard:hover { transform: translateX(6px); box-shadow: var(--shadow); border-color: var(--accent); }
+.rcard strong { display: block; font-weight: 800; }
+.rcard span:not(.ico) { color: var(--muted); font-size: .95rem; }
+.js .road-item .rcard { opacity: 0; transform: translateX(-18px); transition: opacity .6s ease, transform .6s ease, box-shadow .25s ease, border-color .25s ease; }
+.js .road.go .road-item .rcard { opacity: 1; transform: none; transition-delay: calc(var(--d, 0s) + .15s), calc(var(--d, 0s) + .15s), 0s, 0s; }
+@media (min-width: 981px) { .about2 { grid-template-columns: 1.55fr 1fr; align-items: start; } .traits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 980px) { .traits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .traits { grid-template-columns: minmax(0, 1fr); gap: 12px; } .trait { padding: 16px; display: grid; grid-template-columns: 48px minmax(0,1fr); column-gap: 14px; align-items: start; } .trait .ico { grid-row: 1 / 3; width: 48px; height: 48px; } .trait h4 { margin: 2px 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .js .trait .ico, .js .trait .ico svg { animation: none !important; } .road::after { transition: none; } }
+
 .stats b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .stats span { color: var(--muted); font-size: .92rem; }
 
@@ -430,13 +465,11 @@ footer { padding-block: 36px 44px; color: var(--muted); font-size: .9rem; displa
       <p class="intro rv">Les formations et programmes que j'ai suivis en dehors du cursus.</p>
       <div class="certs">
         <article class="cert rv">
-          <a class="cert-img" href="images/attestation-bootcamp.jpg" target="_blank" rel="noopener" aria-label="Voir l'attestation du Bootcamp AI Programming en grand"><img src="images/attestation-bootcamp.jpg" alt="Attestation de participation au Bootcamp AI Programming" loading="lazy"></a>
           <span class="when">7 novembre 2026 · Dakar</span>
           <h3>Bootcamp AI Programming (Claude Code)</h3>
           <p>Attestation de participation au bootcamp organisé à Dakar, consacré au développement logiciel avec l'IA et Claude Code.</p>
         </article>
         <article class="cert rv">
-          <a class="cert-img" href="images/attestation-entrepreneuriat.jpg" target="_blank" rel="noopener" aria-label="Voir l'attestation du Parcours entrepreneurial en grand"><img src="images/attestation-entrepreneuriat.jpg" alt="Attestation de fin de formation, Parcours entrepreneurial" loading="lazy"></a>
           <span class="when">11 novembre 2026 · Rufisque</span>
           <h3>Parcours entrepreneurial</h3>
           <p>Attestation de fin de formation, Semaine mondiale de l'entrepreneuriat à Rufisque (4e édition).</p>
@@ -450,26 +483,26 @@ footer { padding-block: 36px 44px; color: var(--muted); font-size: .9rem; displa
       <p class="eyebrow rv">À propos</p>
       <h2 class="t rv">Qui je suis</h2>
       <p class="intro rv">Ce qui me caractérise et ce que je veux construire.</p>
-      <div class="about rv">
+      <div class="about2">
         <div>
-          <h3>Ce qui me caractérise</h3>
-          <ul class="list">
-            <li><strong>Ambitieuse</strong><span>Je me fixe des objectifs élevés et je travaille pour les atteindre, comme avec CONFORYS, que j'ai lancé seule.</span></li>
-            <li><strong>Curieuse</strong><span>J'aime comprendre comment les choses fonctionnent et apprendre en continu.</span></li>
-            <li><strong>Autonome</strong><span>J'ai mené seule des projets complets, de la conception au déploiement.</span></li>
-            <li><strong>Rigoureuse</strong><span>Je soigne la structure du code, la base de données et les détails.</span></li>
-            <li><strong>Orientée résultats</strong><span>Je pars du besoin réel de l'utilisateur pour construire des solutions utiles.</span></li>
-            <li><strong>À l'aise à l'oral</strong><span>J'aime expliquer simplement ce que je fais.</span></li>
-          </ul>
+          <h3 class="rv">Ce qui me caractérise</h3>
+          <div class="traits">
+          <article class="trait rv" style="--d:0.00s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 10-5c0 3-1 7-5 10a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.2"/></svg></span><h4>Ambitieuse</h4><p>Je me fixe des objectifs élevés et je travaille pour les atteindre, comme avec CONFORYS, que j'ai lancé seule.</p></article>
+          <article class="trait rv" style="--d:0.08s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h4>Curieuse</h4><p>J'aime comprendre comment les choses fonctionnent et apprendre en continu.</p></article>
+          <article class="trait rv" style="--d:0.16s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h4>Autonome</h4><p>J'ai mené seule des projets complets, de la conception au déploiement.</p></article>
+          <article class="trait rv" style="--d:0.24s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h4>Rigoureuse</h4><p>Je soigne la structure du code, la base de données et les détails.</p></article>
+          <article class="trait rv" style="--d:0.32s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><h4>Orientée résultats</h4><p>Je pars du besoin réel de l'utilisateur pour construire des solutions utiles.</p></article>
+          <article class="trait rv" style="--d:0.40s"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><h4>À l'aise à l'oral</h4><p>J'aime expliquer simplement ce que je fais.</p></article>
+          </div>
         </div>
         <div>
-          <h3>Mes ambitions</h3>
-          <ul class="list">
-            <li><strong>Progresser en équipe</strong><span>Réaliser un stage pour apprendre auprès de développeurs expérimentés.</span></li>
-            <li><strong>Construire des produits utiles</strong><span>Concevoir des applications SaaS qui répondent à de vrais besoins.</span></li>
-            <li><strong>Digitaliser les PME sénégalaises</strong><span>Mettre la technologie au service des entreprises locales.</span></li>
-            <li><strong>Grandir vers l'IA</strong><span>Approfondir l'intelligence artificielle, les chatbots et l'automatisation.</span></li>
-          </ul>
+          <h3 class="rv">Mes ambitions</h3>
+          <ol class="road" id="road">
+          <li class="road-item" style="--d:0.00s"><span class="node">1</span><div class="rcard"><span class="ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14c2 .7 3 2.6 3 5"/></svg></span><div><strong>Progresser en équipe</strong><span>Réaliser un stage pour apprendre auprès de développeurs expérimentés.</span></div></div></li>
+          <li class="road-item" style="--d:0.18s"><span class="node">2</span><div class="rcard"><span class="ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg></span><div><strong>Construire des produits utiles</strong><span>Concevoir des applications SaaS qui répondent à de vrais besoins.</span></div></div></li>
+          <li class="road-item" style="--d:0.36s"><span class="node">3</span><div class="rcard"><span class="ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M8 7h2M8 11h2M8 15h2M17 13h0M17 17h0"/></svg></span><div><strong>Digitaliser les PME sénégalaises</strong><span>Mettre la technologie au service des entreprises locales.</span></div></div></li>
+          <li class="road-item" style="--d:0.54s"><span class="node">4</span><div class="rcard"><span class="ico sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg></span><div><strong>Grandir vers l'IA</strong><span>Approfondir l'intelligence artificielle, les chatbots et l'automatisation.</span></div></div></li>
+          </ol>
         </div>
       </div>
     </div>
@@ -590,6 +623,10 @@ document.querySelectorAll('.bar nav a[href^="#"], .logo[href^="#"]').forEach(fun
     var n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});
   });
 });
+(function(){var r=document.getElementById('road');if(!r)return;
+  if(!('IntersectionObserver' in window)){r.classList.add('go');return;}
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){r.classList.add('go');o.disconnect();}});},{threshold:.25});o.observe(r);
+  setTimeout(function(){r.classList.add('go');},9000);})();
 </script>
 
 </body>
